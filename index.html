@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HikeUA — Маршрути</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="brand">
+      <div class="patch" aria-hidden="true"></div>
+      <div>
+        <div class="brandTitle">HikeUA</div>
+        <div class="brandSub">платформа походів • snow + forest</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="chip active" href="index.html">Маршрути</a>
+      <a class="chip" href="guides.html">Гіди</a>
+      <a class="chip" href="#how">Як працює</a>
+    </nav>
+
+    <!-- Перемикач теми -->
+    <div class="themeBox" title="Тема">
+      <span class="themeLabel">Тема</span>
+      <button class="themeToggle" id="themeToggle" type="button" aria-label="Перемикач теми" aria-pressed="false">
+        <span class="knob"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Обери похід в Україні</h1>
+      <p>
+        Фільтри працюють прямо на сторінці: гора, старт, складність, дата, ночівля, ціна і рейтинг гіда.
+      </p>
+    </section>
+
+    <section class="layout">
+      <!-- FILTERS -->
+      <aside class="panel" aria-label="Фільтри" id="filters">
+        <h2>Фільтри</h2>
+
+        <div class="field">
+          <label for="f-mountain">Гора / локація</label>
+          <select id="f-mountain">
+            <option value="any">Будь-яка</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-start">Старт (початкова точка)</label>
+          <select id="f-start">
+            <option value="any">Будь-яка</option>
+          </select>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="f-diff">Складність</label>
+            <select id="f-diff">
+              <option value="any">Будь-яка</option>
+              <option value="easy">Легка</option>
+              <option value="mid">Середня</option>
+              <option value="hard">Складна</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-date">Дата</label>
+            <input id="f-date" type="date" />
+          </div>
+        </div>
+
+        <!-- Ночівля: iPhone segmented -->
+        <div class="field">
+          <label>Ночівля</label>
+          <div class="segmented" role="group" aria-label="Ночівля">
+            <input type="radio" name="stay" id="stay-any" value="any" checked>
+            <label for="stay-any">Будь-яка</label>
+
+            <input type="radio" name="stay" id="stay-oneday" value="oneday">
+            <label for="stay-oneday">1 день</label>
+
+            <input type="radio" name="stay" id="stay-tent" value="tent">
+            <label for="stay-tent">Палатки</label>
+
+            <input type="radio" name="stay" id="stay-hostel" value="hostel">
+            <label for="stay-hostel">Хостел</label>
+          </div>
+        </div>
+
+        <!-- Ціна: dual-range на одній шкалі -->
+        <div class="field">
+          <label>Ціна гіда (грн)</label>
+
+          <div class="dualRangeWrap">
+            <div class="dualRangeRow">
+              <span>Від: <b id="priceMinOut">0</b></span>
+              <span>До: <b id="priceMaxOut">0</b></span>
+            </div>
+
+            <div class="dualRange">
+              <div class="dualTrack"></div>
+              <div class="dualFill" id="priceFill"></div>
+
+              <input id="priceMin" type="range" min="0" max="4000" step="100" value="0">
+              <input id="priceMax" type="range" min="0" max="4000" step="100" value="4000">
+            </div>
+
+            <div class="rangeHint">MIN/MAX на одній шкалі.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-rating">Рейтинг гіда</label>
+          <select id="f-rating">
+            <option value="any">Будь-який</option>
+            <option value="4.9">4.9+</option>
+            <option value="4.7">4.7+</option>
+            <option value="4.5">4.5+</option>
+          </select>
+        </div>
+
+        <div class="row2">
+          <button class="btn" id="btn-apply" type="button">Показати</button>
+          <button class="btn ghost" id="btn-reset" type="button">Скинути</button>
+        </div>
+
+        <div class="hint">
+          Примітка: навчальний проєкт. Дані фільтруються на клієнті (без сервера).
+        </div>
+      </aside>
+
+      <!-- RESULTS -->
+      <section class="panel" aria-label="Результати" id="results">
+        <div class="resultsTop">
+          <div>
+            <div class="kicker">Маршрути</div>
+            <div class="count" id="routes-count">—</div>
+          </div>
+
+          <div class="sortWrap">
+            <label class="sortLabel" for="sort-routes">Сортування</label>
+            <select id="sort-routes" class="sort">
+              <option value="popular">Популярні</option>
+              <option value="priceAsc">Ціна: зростання</option>
+              <option value="priceDesc">Ціна: спадання</option>
+              <option value="ratingDesc">Рейтинг: вище</option>
+              <option value="dateAsc">Дата: ближча</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cards" id="routes-list"></div>
+        <div class="empty" id="routes-empty" hidden>
+          Нічого не знайдено. Спробуй змінити фільтри.
+        </div>
+      </section>
+    </section>
+
+    <section class="how" id="how">
+      <div class="step">
+        <b>1) Обираєш</b>
+        <p>Гору, старт, складність, дату і ночівлю.</p>
+      </div>
+      <div class="step">
+        <b>2) Порівнюєш</b>
+        <p>Картки з ціною та рейтингом гіда.</p>
+      </div>
+      <div class="step">
+        <b>3) Бронюєш</b>
+        <p>У реальному сервісі тут була б форма заявки.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 • HikeUA • Маршрути
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    HikeUA.initRoutesPage();
+  </script>
+</body>
+</html>

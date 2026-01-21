@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HikeUA — Гіди</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="brand">
+      <div class="patch" aria-hidden="true"></div>
+      <div>
+        <div class="brandTitle">HikeUA</div>
+        <div class="brandSub">маркетплейс походів • gorpcore</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="chip" href="index.html">Маршрути</a>
+      <a class="chip active" href="guides.html">Гіди</a>
+      <a class="chip" href="index.html#filters">Фільтри</a>
+    </nav>
+
+    <!-- Перемикач теми -->
+    <div class="themeBox" title="Тема">
+      <span class="themeLabel">Тема</span>
+      <button class="themeToggle" id="themeToggle" type="button" aria-label="Перемикач теми" aria-pressed="false">
+        <span class="knob"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Вибір гіда</h1>
+      <p>Фільтруй за рейтингом і ціною. На мобільному все складається в один стовпчик.</p>
+    </section>
+
+    <section class="layout guidesLayout">
+      <aside class="panel">
+        <h2>Фільтри гідів</h2>
+
+        <div class="field">
+          <label for="g-search">Пошук (ім’я)</label>
+          <input id="g-search" type="text" placeholder="Напр. Андрій" />
+        </div>
+
+        <div class="field">
+          <label for="g-rating">Рейтинг</label>
+          <select id="g-rating">
+            <option value="any">Будь-який</option>
+            <option value="4.9">4.9+</option>
+            <option value="4.7">4.7+</option>
+            <option value="4.5">4.5+</option>
+          </select>
+        </div>
+
+        <!-- Ползунки ціни для гідів -->
+        <div class="field">
+  <label>Ціна (грн)</label>
+
+  <div class="dualRangeWrap">
+    <div class="dualRangeRow">
+      <span>Від: <b id="gPriceMinOut">0</b></span>
+      <span>До: <b id="gPriceMaxOut">0</b></span>
+    </div>
+
+    <div class="dualRange">
+      <div class="dualTrack"></div>
+      <div class="dualFill" id="gPriceFill"></div>
+
+      <input id="gPriceMin" type="range" min="0" max="4000" step="100" value="0">
+      <input id="gPriceMax" type="range" min="0" max="4000" step="100" value="4000">
+    </div>
+
+    <div class="rangeHint">MIN/MAX на одній шкалі.</div>
+  </div>
+</div>
+
+
+        <div class="row2">
+          <button class="btn" id="g-apply" type="button">Показати</button>
+          <button class="btn ghost" id="g-reset" type="button">Скинути</button>
+        </div>
+
+        <div class="hint">Тут тільки фронт. У справжньому проєкті дані були б з БД.</div>
+      </aside>
+
+      <section class="panel">
+        <div class="resultsTop">
+          <div>
+            <div class="kicker">Гіди</div>
+            <div class="count" id="guides-count">—</div>
+          </div>
+
+          <div class="sortWrap">
+            <label class="sortLabel" for="sort-guides">Сортування</label>
+            <select id="sort-guides" class="sort">
+              <option value="ratingDesc">Рейтинг: вище</option>
+              <option value="reviewsDesc">Відгуки: більше</option>
+              <option value="priceAsc">Ціна: нижче</option>
+              <option value="priceDesc">Ціна: вище</option>
+              <option value="nameAsc">Ім’я: A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cards" id="guides-list"></div>
+        <div class="empty" id="guides-empty" hidden>Нічого не знайдено.</div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      © 2026 • HikeUA • Гіди
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    HikeUA.initGuidesPage();
+  </script>
+</body>
+</html>
